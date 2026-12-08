@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hospital Easy Guide AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06050d;--panel:#0e0b1d;--line:#261f45;--txt:#ece9ff;--mut:#9189bd;--blue:#3b82f6;--cyan:#22d3ee;--purple:#a855f7;--ok:#34d399;--pink:#f472b6}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--txt);font-family:Manrope,'Noto Sans Tamil','Noto Sans Devanagari',system-ui,sans-serif;background:radial-gradient(900px 500px at 0 -10%,#1e1450,transparent 60%),radial-gradient(800px 500px at 100% 0,#0b2a5a,transparent 55%),var(--bg)}
+button,input,select{font:inherit}
+button{color:var(--txt);cursor:pointer}
+.wrap{max-width:1200px;margin:auto;padding:24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 18px;border:1px solid var(--line);border-radius:16px;background:rgba(14,11,29,.85)}
+.brand{font-weight:800;font-size:20px}
+.brand span{background:linear-gradient(90deg,var(--cyan),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+.seg{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{background:transparent;border:1px solid var(--line);padding:9px 14px;border-radius:10px}
+.btn.on,.btn.pri{background:linear-gradient(90deg,var(--blue),var(--purple));border-color:transparent;color:#fff;box-shadow:0 0 18px rgba(168,85,247,.35)}
+.btn.on{}
+nav{margin:18px 0}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card.neon{box-shadow:0 0 0 1px rgba(34,211,238,.2),0 0 32px rgba(59,130,246,.12)}
+.card h2{margin:0 0 4px;font-size:18px}
+.mut{color:var(--mut);font-size:14px}
+.notice{border:1px solid #3a2f66;border-radius:12px;padding:10px 14px;margin:0 0 16px;background:#110d26}
+input{width:100%;background:#0a0818;border:1px solid var(--line);color:var(--txt);padding:11px;border-radius:10px;margin-top:4px}
+label{display:block;font-size:14px;color:var(--mut);margin:10px 0}
+.inline{display:flex;gap:8px;margin-top:14px}.inline input{margin:0}
+.status{min-height:20px;color:var(--cyan);font-size:14px;margin-top:12px}
+.heard{border:1px dashed var(--line);border-radius:12px;padding:12px;margin-top:12px;min-height:46px}
+.depts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.dept{background:#130f2a;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left}
+.dept:hover{border-color:var(--cyan);box-shadow:0 0 18px rgba(34,211,238,.2)}
+.dept b{display:block;margin-top:6px}.dept small{color:var(--mut)}
+.answer{display:none;margin-top:16px;border:1px solid rgba(34,211,238,.45);border-radius:14px;padding:16px;background:#0a1630}
+.answer.show{display:block}
+.answer h3{margin:0 0 6px;color:var(--cyan)}
+.answer p{line-height:1.55;margin:6px 0}
+.floor{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
+.floor.hi{border-color:var(--ok);box-shadow:0 0 16px rgba(52,211,153,.25)}
+.tag{display:inline-block;padding:3px 9px;border-radius:99px;background:#1b1538;color:var(--cyan);font-size:12px;margin:4px 4px 0 0}
+.emerg{margin-top:16px;border:1px solid #5a2550;border-radius:12px;padding:12px;background:#1a0c20}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.item.due{border-color:var(--pink);box-shadow:0 0 18px rgba(244,114,182,.3)}
+.chk{display:block;font-size:14px;margin:6px 0;color:var(--txt)}
+.chk input{width:auto;margin-right:6px}
+.between{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.alert{display:none;position:fixed;right:18px;bottom:18px;max-width:360px;background:#17102e;border:1px solid var(--pink);border-radius:16px;padding:16px;box-shadow:0 0 30px rgba(244,114,182,.3);z-index:9}
+.alert.show{display:block}
+.hidden{display:none!important}
+footer{color:var(--mut);font-size:12px;text-align:center;margin-top:24px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.depts{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">Hospital <span>Easy Guide</span> AI</div>
+  <div class="seg" id="langs"></div>
+</header>
+
+<nav class="seg">
+  <button class="btn on" data-i="tabGuide" onclick="tab('guide',this)"></button>
+  <button class="btn" data-i="tabMeds" onclick="tab('meds',this)"></button>
+  <button class="btn" data-i="tabBed" onclick="tab('bed',this)"></button>
+</nav>
+<p class="mut notice" data-i="notice"></p>
+
+<!-- GUIDE -->
+<section id="guide" class="grid">
+  <div class="card neon">
+    <h2 data-i="ask"></h2>
+    <p class="mut" data-i="hint"></p>
+    <div class="seg" style="margin-top:12px">
+      <button class="btn pri" onclick="listen()" data-i="speak"></button>
+      <button class="btn" onclick="stopSpeech()" data-i="stop"></button>
+    </div>
+    <div class="inline"><input id="q" onkeydown="if(event.key==='Enter')process(this.value)"><button class="btn" onclick="process(q.value)" data-i="go"></button></div>
+    <div class="status" id="status"></div>
+    <div class="heard" id="heard" data-i="heard"></div>
+    <div class="depts" id="depts"></div>
+    <div class="answer" id="answer">
+      <h3 id="ansT"></h3><p id="ansX"></p><p class="mut" id="ansL"></p>
+      <button class="btn" onclick="show(curKey)" data-i="hear"></button>
+    </div>
+  </div>
+  <aside class="card">
+    <h2 data-i="floorT"></h2>
+    <div id="dir"></div>
+    <div class="emerg"><b style="color:var(--pink)" data-i="emergT"></b><p class="mut" data-i="emerg" style="margin:6px 0 0"></p></div>
+  </aside>
+</section>
+
+<!-- MEDICINES -->
+<section id="meds" class="grid hidden">
+  <div class="card neon">
+    <h2 data-i="medT"></h2>
+    <label><span data-i="medName"></span><input id="mName"></label>
+    <label><span data-i="medDose"></span><input id="mDose"></label>
+    <label><span data-i="medTimes"></span><input id="mTimes" placeholder="08:00, 20:00"></label>
+    <button class="btn pri" onclick="addMed()" data-i="add"></button>
+  </div>
+  <aside class="card" id="medList"></aside>
+</section>
+
+<!-- BED CARE -->
+<section id="bed" class="grid hidden">
+  <div class="card neon">
+    <h2 data-i="bedT"></h2>
+    <label><span data-i="bedLabel"></span><input id="bLabel"></label>
+    <label><span data-i="bedEvery"></span><input id="bEvery" type="number" min="1" max="12" value="2"></label>
+    <button class="btn pri" onclick="addBed()" data-i="addBed"></button>
+  </div>
+  <aside class="card" id="bedList"></aside>
+</section>
+
+<footer data-i="footer"></footer>
+</div>
+
+<div class="alert" id="alert">
+  <p id="alertText" style="margin:0 0 12px;line-height:1.5"></p>
+  <button class="btn" onclick="closeAlert()" data-i="dismiss"></button>
+</div>
+
+<script>
+const DEPT={registration:['🧾',0,'01'],emergency:['🚨',0,'02'],doctor:['🩺',1,'05'],pharmacy:['💊',1,'06'],laboratory:['🧪',2,'10'],scan:['🖥️',2,'11']};
+const KW={emergency:['emergency','urgent','accident','அவசர','आपात','इमरजेंसी'],registration:['registration','register','reception','token','பதிவு','வரவேற்பு','டோக்கன்','पंजीकरण','रजिस्ट्रेशन','पर्ची'],pharmacy:['pharmacy','medicine','tablet','chemist','மருந்தகம்','மருந்து','दवा','फार्मेसी','मेडिकल'],laboratory:['lab','blood','ஆய்வகம்','ரத்த','लैब','प्रयोगशाला','खून'],scan:['scan','x-ray','xray','ஸ்கேன்','स्कैन','एक्स-रे','एक्सरे'],doctor:['doctor','physician','consult','மருத்துவர்','டாக்டர்','डॉक्टर','डाक्टर']};
+
+const T={
+en:{name:'English',code:'en-IN',rate:.92,notice:'Demo with sample room data. Staff must verify all information. Reminders are not medical advice; always follow the prescription label.',tabGuide:'Guide',tabMeds:'Medicine reminders',tabBed:'Bed-care checkups',speak:'🎙 Speak',stop:'🔇 Stop voice',go:'Ask',ask:'How can I help you today?',hint:'Speak your question, type it, or pick a department.',typeHint:'Type your question here…',heard:'Your question appears here.',listening:'Listening… please speak now.',got:'Question received.',sorry:'Sorry, I could not find that. Please ask hospital staff.',emergT:'Emergency help',emerg:'In an emergency, contact hospital staff immediately.',noVoice:'No English voice is installed on this device.',hear:'🔊 Hear again',floorT:'Hospital floor directory',floors:['Ground Floor','First Floor','Second Floor'],room:'Room',dn:{registration:'Registration',emergency:'Emergency',doctor:'Doctor',pharmacy:'Pharmacy',laboratory:'Laboratory',scan:'Scan Centre'},resp:{registration:'Please go to the Ground Floor, Room one. Look for the Registration sign.',emergency:'Please contact hospital staff immediately. The Emergency Department is on the Ground Floor, Room two.',doctor:'Please go to the First Floor, Room five.',pharmacy:'Please go to the First Floor, Room six.',laboratory:'Please go to the Second Floor, Room ten.',scan:'Please go to the Second Floor, Room eleven.'},medT:'Add a medicine reminder',medName:'Medicine name',medDose:'Dose (as written on the prescription)',medTimes:'Times, e.g. 08:00, 20:00',add:'Add',given:'Given ✓',none:'No reminders yet.',needInfo:'Enter a name and times like 08:00, 20:00.',medSay:'Medicine reminder. Time to give {n}. {d}',bedT:'Add a bed for checkups',bedLabel:'Bed number or ward code (no names)',bedEvery:'Check every (hours)',addBed:'Add bed',checkDone:'Checkup done ✓',next:'Next checkup',dueNow:'Checkup due now',bedSay:'Checkup time for bed {b}. Please check the patient and change position if needed.',tasks:['Change body position','Check temperature, pulse and breathing','Offer water or fluids','Check skin and bed sheets','Call nurse if worried'],dismiss:'Dismiss',footer:'Hospital Easy Guide AI · Prototype · Sample data only · Data stays in this browser'},
+ta:{name:'தமிழ்',code:'ta-IN',rate:.85,notice:'இது மாதிரித் தகவல்கள் கொண்ட செயல் விளக்கம். அனைத்துத் தகவல்களையும் ஊழியர்கள் சரிபார்க்க வேண்டும். நினைவூட்டல்கள் மருத்துவ ஆலோசனை அல்ல; மருந்துச் சீட்டைப் பின்பற்றுங்கள்.',tabGuide:'வழிகாட்டி',tabMeds:'மருந்து நினைவூட்டல்',tabBed:'படுக்கை பராமரிப்பு',speak:'🎙 பேசுங்கள்',stop:'🔇 குரலை நிறுத்து',go:'கேள்',ask:'இன்று நான் எப்படி உதவலாம்?',hint:'உங்கள் கேள்வியைப் பேசுங்கள், தட்டச்சு செய்யுங்கள் அல்லது ஒரு பிரிவைத் தேர்ந்தெடுக்கவும்.',typeHint:'உங்கள் கேள்வியை இங்கே தட்டச்சு செய்யுங்கள்…',heard:'உங்கள் கேள்வி இங்கே தோன்றும்.',listening:'கேட்கிறது… இப்போது பேசுங்கள்.',got:'கேள்வி பெறப்பட்டது.',sorry:'மன்னிக்கவும், தகவல் கிடைக்கவில்லை. மருத்துவமனை ஊழியரிடம் கேளுங்கள்.',emergT:'அவசர உதவி',emerg:'அவசரநிலை என்றால் உடனடியாக மருத்துவமனை ஊழியர்களை அணுகவும்.',noVoice:'இந்தச் சாதனத்தில் தமிழ்க் குரல் நிறுவப்படவில்லை. பேச்சு அமைப்புகளில் நிறுவவும்.',hear:'🔊 மீண்டும் கேட்க',floorT:'மருத்துவமனை தள விவரம்',floors:['தரைத் தளம்','முதல் தளம்','இரண்டாம் தளம்'],room:'அறை',dn:{registration:'பதிவு',emergency:'அவசர சிகிச்சை',doctor:'மருத்துவர்',pharmacy:'மருந்தகம்',laboratory:'ஆய்வகம்',scan:'ஸ்கேன் மையம்'},resp:{registration:'தரைத் தளத்தில், அறை ஒன்றுக்குச் செல்லுங்கள். பதிவு என்ற பலகையைப் பாருங்கள்.',emergency:'உடனடியாக மருத்துவமனை ஊழியரை அணுகவும். அவசர சிகிச்சைப் பிரிவு தரைத் தளம், அறை இரண்டில் உள்ளது.',doctor:'முதல் தளத்தில், அறை ஐந்துக்குச் செல்லுங்கள்.',pharmacy:'முதல் தளத்தில், அறை ஆறுக்குச் செல்லுங்கள்.',laboratory:'இரண்டாம் தளத்தில், அறை பத்துக்குச் செல்லுங்கள்.',scan:'இரண்டாம் தளத்தில், அறை பதினொன்றுக்குச் செல்லுங்கள்.'},medT:'மருந்து நினைவூட்டல் சேர்',medName:'மருந்தின் பெயர்',medDose:'அளவு (மருந்துச் சீட்டின்படி)',medTimes:'நேரங்கள் (எ.கா. 08:00, 20:00)',add:'சேர்',given:'கொடுத்தேன் ✓',none:'நினைவூட்டல்கள் எதுவும் இல்லை.',needInfo:'பெயரும் நேரமும் உள்ளிடவும் (எ.கா. 08:00, 20:00).',medSay:'மருந்து நினைவூட்டல். {n} கொடுக்க நேரம் ஆகிவிட்டது. {d}',bedT:'படுக்கை சோதனை சேர்',bedLabel:'படுக்கை எண் அல்லது வார்டு குறியீடு (பெயர் வேண்டாம்)',bedEvery:'ஒவ்வொரு (மணி நேரம்)',addBed:'படுக்கையைச் சேர்',checkDone:'சோதனை முடிந்தது ✓',next:'அடுத்த சோதனை',dueNow:'சோதனை நேரம் ஆகிவிட்டது',bedSay:'படுக்கை {b} சோதனை நேரம். நோயாளியைச் சரிபார்த்து, தேவைப்பட்டால் நிலையை மாற்றவும்.',tasks:['உடல் நிலையை மாற்றவும்','வெப்பநிலை, நாடித்துடிப்பு, சுவாசம் பார்க்கவும்','தண்ணீர் அல்லது திரவம் கொடுக்கவும்','தோல் மற்றும் படுக்கை விரிப்பைப் பார்க்கவும்','கவலை இருந்தால் செவிலியரை அழைக்கவும்'],dismiss:'மூடு',footer:'மருத்துவமனை வழிகாட்டி AI · செயல் விளக்கம் · தரவு இந்த உலாவியில் மட்டும்'},
+hi:{name:'हिन्दी',code:'hi-IN',rate:.85,notice:'नमूना कमरा जानकारी के साथ डेमो। सभी जानकारी अस्पताल स्टाफ़ से सत्यापित करें। ये अनुस्मारक चिकित्सा सलाह नहीं हैं; हमेशा दवा के पर्चे का पालन करें।',tabGuide:'गाइड',tabMeds:'दवा अनुस्मारक',tabBed:'बिस्तर देखभाल',speak:'🎙 बोलें',stop:'🔇 आवाज़ बंद करें',go:'पूछें',ask:'मैं आज आपकी कैसे मदद करूँ?',hint:'अपना सवाल बोलें, लिखें, या विभाग चुनें।',typeHint:'अपना सवाल यहाँ लिखें…',heard:'आपका सवाल यहाँ दिखेगा।',listening:'सुन रहा है… अब बोलें।',got:'सवाल मिल गया।',sorry:'क्षमा करें, जानकारी नहीं मिली। कृपया अस्पताल स्टाफ़ से पूछें।',emergT:'आपातकालीन सहायता',emerg:'आपातकाल में तुरंत अस्पताल स्टाफ़ से संपर्क करें।',noVoice:'इस डिवाइस पर हिंदी आवाज़ इंस्टॉल नहीं है।',hear:'🔊 फिर से सुनें',floorT:'अस्पताल मंज़िल निर्देशिका',floors:['भूतल','पहली मंज़िल','दूसरी मंज़िल'],room:'कमरा',dn:{registration:'पंजीकरण',emergency:'आपातकाल',doctor:'डॉक्टर',pharmacy:'फार्मेसी',laboratory:'प्रयोगशाला',scan:'स्कैन केंद्र'},resp:{registration:'कृपया भूतल पर, कमरा एक में जाएँ। पंजीकरण का साइन देखें।',emergency:'कृपया तुरंत अस्पताल स्टाफ़ से संपर्क करें। आपातकाल विभाग भूतल पर, कमरा दो में है।',doctor:'कृपया पहली मंज़िल पर, कमरा पाँच में जाएँ।',pharmacy:'कृपया पहली मंज़िल पर, कमरा छह में जाएँ।',laboratory:'कृपया दूसरी मंज़िल पर, कमरा दस में जाएँ।',scan:'कृपया दूसरी मंज़िल पर, कमरा ग्यारह में जाएँ।'},medT:'दवा अनुस्मारक जोड़ें',medName:'दवा का नाम',medDose:'मात्रा (पर्चे के अनुसार)',medTimes:'समय, जैसे 08:00, 20:00',add:'जोड़ें',given:'दे दी ✓',none:'अभी कोई अनुस्मारक नहीं।',needInfo:'नाम और समय लिखें, जैसे 08:00, 20:00।',medSay:'दवा का समय। {n} देने का समय हो गया है। {d}',bedT:'बिस्तर जाँच जोड़ें',bedLabel:'बिस्तर नंबर या वार्ड कोड (नाम नहीं)',bedEvery:'हर (घंटे)',addBed:'बिस्तर जोड़ें',checkDone:'जाँच हो गई ✓',next:'अगली जाँच',dueNow:'जाँच का समय हो गया',bedSay:'बिस्तर {b} की जाँच का समय। मरीज़ को देखें और ज़रूरत हो तो करवट बदलवाएँ।',tasks:['करवट बदलवाएँ','तापमान, नब्ज़ और साँस जाँचें','पानी या तरल दें','त्वचा और चादर जाँचें','चिंता हो तो नर्स को बुलाएँ'],dismiss:'बंद करें',footer:'अस्पताल गाइड AI · डेमो · नमूना डेटा · डेटा इसी ब्राउज़र में रहता है'}
+};
+
+let L='en',S=load(),curKey=null,curFloor=-1,fired=new Set();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36);
+function load(){try{return JSON.parse(localStorage.getItem('heg2'))||{meds:[],beds:[]}}catch(e){return{meds:[],beds:[]}}}
+function save(){try{localStorage.setItem('heg2',JSON.stringify(S))}catch(e){}}
+
+/* ---------- language, text and voice ---------- */
+function setLang(l){
+  L=l;const t=T[l];document.documentElement.lang=l;
+  document.querySelectorAll('[data-i]').forEach(el=>{if(typeof t[el.dataset.i]==='string')el.textContent=t[el.dataset.i]});
+  $('q').placeholder=t.typeHint;$('status').textContent='';
+  $('langs').innerHTML=Object.keys(T).map(k=>`<button class="btn ${k===l?'on':''}" onclick="setLang('${k}')">${T[k].name}</button>`).join('');
+  renderDepts();renderDir();renderMeds();renderBeds();
+  if(curKey)show(curKey,false);
+}
+function pron(t){
+  // Makes abbreviations and symbols easier for speech engines to say correctly
+  if(L!=='en')return t;
+  return t.replace(/\bDr\.?\s/g,'Doctor ').replace(/\bOPD\b/g,'O P D').replace(/\bICU\b/g,'I C U').replace(/\bECG\b/g,'E C G').replace(/\bmg\b/gi,'milligram').replace(/\bX-?ray\b/gi,'X ray');
+}
+function voiceFor(code){
+  const vs=speechSynthesis.getVoices(),c=code.toLowerCase();
+  return vs.find(v=>v.lang.toLowerCase().replace('_','-')===c)||vs.find(v=>v.lang.toLowerCase().startsWith(c.slice(0,2)))||null;
+}
+function speak(text){
+  if(!('speechSynthesis' in window))return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(pron(text));
+  u.lang=T[L].code;u.rate=T[L].rate;
+  const v=voiceFor(T[L].code);
+  if(v)u.voice=v;else $('status').textContent=T[L].noVoice;
+  speechSynthesis.speak(u);
+}
+function stopSpeech(){if('speechSynthesis' in window)speechSynthesis.cancel()}
+function tab(n,b){
+  ['guide','meds','bed'].forEach(s=>$(s).classList.toggle('hidden',s!==n));
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+}
+
+/* ---------- guide ---------- */
+function renderDepts(){
+  $('depts').innerHTML=Object.entries(DEPT).map(([k,[ic,f,r]])=>`<button class="dept" onclick="show('${k}')"><span style="font-size:26px">${ic}</span><b>${T[L].dn[k]}</b><small>${T[L].floors[f]} · ${T[L].room} ${r}</small></button>`).join('');
+}
+function renderDir(){
+  $('dir').innerHTML=T[L].floors.map((n,i)=>`<div class="floor ${curFloor===i?'hi':''}"><b>🏢 ${n}</b><div>${Object.keys(DEPT).filter(k=>DEPT[k][1]===i).map(k=>`<span class="tag">${T[L].dn[k]} · ${T[L].room} ${DEPT[k][2]}</span>`).join('')}</div></div>`).join('');
+}
+function show(k,voice=true){
+  if(!DEPT[k])return;
+  const [,f,r]=DEPT[k];curKey=k;curFloor=f;
+  $('ansT').textContent=T[L].dn[k];
+  $('ansX').textContent=T[L].resp[k];
+  $('ansL').textContent='📍 '+T[L].floors[f]+' · '+T[L].room+' '+r;
+  $('answer').classList.add('show');
+  renderDir();
+  if(voice)speak(T[L].resp[k]);
+}
+function detect(q){
+  q=(q||'').toLowerCase();
+  for(const k of ['emergency','registration','pharmacy','laboratory','scan','doctor'])
+    if(KW[k].some(w=>q.includes(w)))return k;
+  return null;
+}
+function process(q){
+  q=(q||'').trim();if(!q)return;
+  $('heard').textContent=q;$('q').value='';
+  const k=detect(q);
+  if(k)return show(k);
+  curKey=null;$('ansT').textContent='';$('ansX').textContent=T[L].sorry;$('ansL').textContent='';
+  $('answer').classList.add('show');speak(T[L].sorry);
+}
+function listen(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){$('status').textContent='Voice input needs Chrome or Edge. Type your question instead.';return}
+  const r=new SR();r.lang=T[L].code;r.interimResults=false;r.maxAlternatives=1;
+  $('status').textContent=T[L].listening;
+  r.onresult=e=>{$('status').textContent=T[L].got;process(e.results[0][0].transcript)};
+  r.onerror=e=>{$('status').textContent='Microphone: '+e.error+'. Please type instead.'};
+  try{r.start()}catch(e){$('status').textContent='Please try again.'}
+}
+
+/* ---------- medicine reminders ---------- */
+function addMed(){
+  const n=$('mName').value.trim(),d=$('mDose').value.trim();
+  const ts=$('mTimes').value.split(',').map(s=>s.trim()).filter(s=>/^([01]\d|2[0-3]):[0-5]\d$/.test(s));
+  if(!n||!ts.length){$('status').textContent=T[L].needInfo;return}
+  S.meds.push({id:uid(),name:n,dose:d,times:ts,lastGiven:null});save();
+  ['mName','mDose','mTimes'].forEach(i=>$(i).value='');
+  if('Notification' in window&&Notification.permission==='default')Notification.requestPermission();
+  renderMeds();
+}
+function giveMed(id){const m=S.meds.find(x=>x.id===id);if(m){m.lastGiven=Date.now();save();renderMeds()}closeAlert()}
+function delMed(id){S.meds=S.meds.filter(x=>x.id!==id);save();renderMeds()}
+function renderMeds(){
+  $('medList').innerHTML=S.meds.length?S.meds.map(m=>`
+    <div class="item"><div><b>${esc(m.name)}</b> <span class="mut">${esc(m.dose)}</span>
+    <div>${m.times.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    ${m.lastGiven?`<small class="mut">✓ ${new Date(m.lastGiven).toLocaleTimeString(T[L].code,{hour:'2-digit',minute:'2-digit'})}</small>`:''}</div>
+    <div class="seg"><button class="btn pri" onclick="giveMed('${m.id}')">${T[L].given}</button><button class="btn" onclick="delMed('${m.id}')">✕</button></div></div>`).join('')
+    :`<p class="mut">${T[L].none}</p>`;
+}
+
+/* ---------- bed-care checkups ---------- */
+function addBed(){
+  const label=$('bLabel').value.trim(),h=parseInt($('bEvery').value,10);
+  if(!label||!(h>=1&&h<=12)){$('status').textContent=T[L].needInfo;return}
+  S.beds.push({id:uid(),label:label,every:h,last:Date.now(),log:[]});save();
+  $('bLabel').value='';renderBeds();
+}
+function isDue(b){return Date.now()>=b.last+b.every*3600000}
+function dueText(b){
+  if(isDue(b))return T[L].dueNow;
+  return T[L].next+': '+new Date(b.last+b.every*3600000).toLocaleTimeString(T[L].code,{hour:'2-digit',minute:'2-digit'});
+}
+function checkBed(id){
+  const b=S.beds.find(x=>x.id===id);if(!b)return;
+  const done=T[L].tasks.map((_,i)=>$('t'+id+'_'+i)?.checked?1:0);
+  b.log.unshift({at:Date.now(),done});b.log=b.log.slice(0,30);b.last=Date.now();save();
+  renderBeds();
+}
+function delBed(id){S.beds=S.beds.filter(x=>x.id!==id);save();renderBeds()}
+function renderBeds(){
+  $('bedList').innerHTML=S.beds.length?S.beds.map(b=>`
+    <div class="item ${isDue(b)?'due':''}" style="display:block">
+      <div class="between"><b>${esc(b.label)}</b><small class="mut">${b.every} h</small></div>
+      <div>${T[L].tasks.map((t,i)=>`<label class="chk"><input type="checkbox" id="t${b.id}_${i}">${t}</label>`).join('')}</div>
+      <div class="between"><small id="due_${b.id}">${dueText(b)}</small>
+      <div class="seg"><button class="btn pri" onclick="checkBed('${b.id}')">${T[L].checkDone}</button><button class="btn" onclick="delBed('${b.id}')">✕</button></div></div>
+    </div>`).join('')
+    :`<p class="mut">${T[L].none}</p>`;
+}
+
+/* ---------- reminders engine ---------- */
+function alertUser(text){
+  $('alertText').textContent=text;$('alert').classList.add('show');
+  beep();setTimeout(()=>speak(text),900);
+  if('Notification' in window&&Notification.permission==='granted')new Notification('Hospital Easy Guide',{body:text});
+}
+function closeAlert(){$('alert').classList.remove('show')}
+function beep(){
+  try{
+    const C=new (window.AudioContext||window.webkitAudioContext)();
+    [0,.5,1].forEach(s=>{const o=C.createOscillator(),g=C.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g).connect(C.destination);o.start(C.currentTime+s);o.stop(C.currentTime+s+.25)});
+  }catch(e){}
+}
+function tick(){
+  const now=new Date(),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),day=now.toDateString();
+  S.meds.forEach(m=>m.times.forEach(t=>{
+    const k='m'+m.id+day+t;
+    if(t===hm&&!fired.has(k)){fired.add(k);alertUser(T[L].medSay.replace('{n}',m.name).replace('{d}',m.dose||''))}
+  }));
+  S.beds.forEach(b=>{
+    if(isDue(b)){const k='b'+b.id+b.last;if(!fired.has(k)){fired.add(k);alertUser(T[L].bedSay.replace('{b}',b.label))}}
+    const el=$('due_'+b.id);
+    if(el){el.textContent=dueText(b);el.closest('.item').classList.toggle('due',isDue(b))}
+  });
+}
+
+setLang('en');
+tick();
+setInterval(tick,15000);
+</script>
+</body>
+</html>
