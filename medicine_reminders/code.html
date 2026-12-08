@@ -1,0 +1,423 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medicine times — Hospital Easy Guide AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6FEB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDF0FF',
+        'on-primary-container': '#001944',
+        'secondary': '#6D5BD0',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F4EEFF',
+        'on-secondary-container': '#1A0063',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F1B2D',
+        'on-surface-variant': '#4A5568',
+        'surface-secondary': '#F7F8FA',
+        'on-surface-secondary': '#0F1B2D',
+        'outline': '#E3E7EE',
+        'outline-strong': '#CBD5E1',
+        'error': '#D92D20',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF3F2',
+        'on-error-container': '#912018',
+        'success': '#067647',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF3',
+        'on-success-container': '#054F31',
+        'warning': '#B54708',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFFAEB',
+        'on-warning-container': '#7A2E0E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Noto+Sans+Arabic:wght@400;500;600&amp;family=Noto+Sans+Bengali:wght@400;500;600&amp;family=Noto+Sans+Devanagari:wght@400;500;600&amp;family=Noto+Sans+Gujarati:wght@400;500;600&amp;family=Noto+Sans+Gurmukhi:wght@400;500;600&amp;family=Noto+Sans+Kannada:wght@400;500;600&amp;family=Noto+Sans+Malayalam:wght@400;500;600&amp;family=Noto+Sans+Tamil:wght@400;500;600&amp;family=Noto+Sans+Telugu:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { font-family: 'Inter', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans Malayalam', 'Noto Sans Kannada', 'Noto Sans Bengali', 'Noto Sans Gujarati', 'Noto Sans Gurmukhi', 'Noto Sans Arabic', sans-serif; }
+    .overdue-row { border-left: 3px solid #D92D20; }
+    [dir="rtl"] .overdue-row { border-left: 0; border-right: 3px solid #D92D20; }
+    .emergency-bar-edge { border-left: 4px solid #D92D20; }
+    [dir="rtl"] .emergency-bar-edge { border-left: 0; border-right: 4px solid #D92D20; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body">
+  <div class="min-h-[1024px] flex flex-col pb-20" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- App Shell Header -->
+    <header class="bg-surface border-b border-outline sticky top-0 z-30">
+      <div class="max-w-[1200px] mx-auto px-lg py-md flex flex-wrap items-center justify-between gap-md">
+        <div class="flex items-center gap-lg">
+          <a href="../guide/Guide.html" class="flex items-center gap-sm text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg">
+            <span class="w-9 h-9 rounded-lg bg-primary-container text-primary flex items-center justify-center shrink-0">
+              <i data-lucide="hospital" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+            </span>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Hospital Easy Guide AI</span>
+          </a>
+
+          <nav aria-label="Primary" class="hidden md:flex items-center gap-xs">
+            <a href="../guide/Guide.html" class="min-h-11 px-md inline-flex items-center rounded-lg text-on-surface-variant hover:bg-surface-secondary hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-i18n="navGuide" data-design-text-token="label-lg">Guide</span>
+            </a>
+            <a href="../medicine-reminders/MedicineReminders.html" aria-current="page" class="min-h-11 px-md inline-flex items-center rounded-lg bg-primary-container text-on-primary-container font-label text-label-lg">
+              <span data-i18n="navMedicine" data-design-text-token="label-lg">Medicine times</span>
+            </a>
+            <a href="../bed-checks/BedChecks.html" class="min-h-11 px-md inline-flex items-center rounded-lg text-on-surface-variant hover:bg-surface-secondary hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-i18n="navBeds" data-design-text-token="label-lg">Bed checks</span>
+            </a>
+            <a href="../voice-check/VoiceCheck.html" class="min-h-11 px-md inline-flex items-center rounded-lg text-on-surface-variant hover:bg-surface-secondary hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-i18n="navVoice" data-design-text-token="label-lg">Voice check</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-sm">
+          <label for="lang-select" class="sr-only">Language</label>
+          <select id="lang-select" aria-label="Language" class="min-h-11 px-md py-sm rounded-lg bg-surface border border-outline-strong text-on-surface font-label text-label-md focus:outline-none focus:ring-2 focus:ring-primary">
+            <option value="en">English</option>
+            <option value="ta">தமிழ்</option>
+            <option value="hi">हिन्दी</option>
+            <option value="te">తెలుగు</option>
+            <option value="ml">മലയാളം</option>
+            <option value="kn">ಕನ್ನಡ</option>
+            <option value="bn">বাংলা</option>
+            <option value="mr">मराठी</option>
+            <option value="gu">ગુજરાતી</option>
+            <option value="pa">ਪੰਜਾਬੀ</option>
+            <option value="ur">اردو</option>
+          </select>
+          <span class="min-h-11 px-md inline-flex items-center gap-xs rounded-lg bg-surface-secondary border border-outline font-label text-label-md text-on-surface">
+            <i data-lucide="user-check" class="w-4 h-4 text-primary" stroke-width="1.5" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Nurse Priya K.</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-lg py-xl flex flex-col gap-lg">
+      <!-- Due Reminder Banner -->
+      <div id="due-banner" role="alert" class="p-lg rounded-lg bg-surface border border-outline overdue-row flex flex-wrap items-center justify-between gap-md">
+        <div class="flex items-start gap-md">
+          <span class="w-10 h-10 rounded-lg bg-error-container text-error flex items-center justify-center shrink-0">
+            <i data-lucide="bell-ring" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+          </span>
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center gap-sm">
+              <span data-i18n="dueNow" data-design-text-token="label-md" class="font-label text-label-md text-error">Due now</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">08:00</span>
+            </div>
+            <p class="font-title text-title-md text-on-surface">Metformin 500 mg — 1 tablet after breakfast</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-sm">
+          <button type="button" id="banner-mark-given" class="min-h-11 px-md py-sm rounded-lg bg-primary text-on-primary font-label text-label-md inline-flex items-center gap-xs">
+            <i data-lucide="check" class="w-4 h-4" stroke-width="1.5" aria-hidden="true"></i>
+            <span data-i18n="markGiven" data-design-text-token="label-md">Mark given</span>
+          </button>
+          <select id="snooze-select" aria-label="Snooze duration" class="min-h-11 px-sm py-sm rounded-lg bg-surface border border-outline-strong font-label text-label-md text-on-surface">
+            <option value="5">Snooze 5 min</option>
+            <option value="10" selected>Snooze 10 min</option>
+            <option value="15">Snooze 15 min</option>
+          </select>
+          <button type="button" id="banner-snooze" class="min-h-11 px-md py-sm rounded-lg bg-surface border border-outline-strong text-on-surface font-label text-label-md hover:bg-surface-secondary">
+            <span data-design-text-token="label-md">Snooze</span>
+          </button>
+          <button type="button" id="banner-dismiss" class="min-h-11 px-md py-sm rounded-lg bg-surface border border-outline text-on-surface-variant font-label text-label-md hover:text-on-surface">
+            <span data-i18n="dismiss" data-design-text-token="label-md">Dismiss</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Page Header -->
+      <div class="flex flex-wrap items-center justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <h1 data-i18n="medicineTitle" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Medicine times</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Ward B schedule. Staff sign-in active; no patient names are stored.</p>
+        </div>
+        <div class="flex items-center gap-sm">
+          <button type="button" id="open-panel-btn" class="min-h-11 px-lg py-sm rounded-lg bg-primary text-on-primary font-label text-label-lg inline-flex items-center gap-sm hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <i data-lucide="plus" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+            <span data-i18n="addReminder" data-design-text-token="label-lg">Add reminder</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Medicine Table -->
+      <div id="table-container" class="w-full overflow-x-auto border border-outline rounded-lg bg-surface">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-surface-secondary border-b border-outline">
+            <tr>
+              <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Time</th>
+              <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Medicine</th>
+              <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Dose</th>
+              <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Days</th>
+              <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Status</th>
+              <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="med-tbody" class="divide-y divide-outline"></tbody>
+        </table>
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden p-xl rounded-lg border border-outline bg-surface-secondary text-center flex-col items-center gap-sm">
+        <i data-lucide="clock" class="w-8 h-8 text-on-surface-variant" stroke-width="1.5" aria-hidden="true"></i>
+        <p data-i18n="emptyState" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">No reminders yet. Add the first one.</p>
+      </div>
+
+      <!-- Safety Footer Note -->
+      <footer class="mt-lg pt-lg border-t border-outline">
+        <p data-i18n="footer" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          Reminders are not medical advice. Follow the prescription label. In an emergency, contact staff immediately.
+        </p>
+      </footer>
+    </main>
+
+    <!-- Slide-over Side Panel: Add / Edit Reminder -->
+    <div id="side-panel-backdrop" class="hidden fixed inset-0 z-50 bg-on-surface/30 flex justify-end">
+      <aside role="dialog" aria-modal="true" aria-labelledby="panel-title" class="w-full max-w-md bg-surface min-h-[1024px] border-l border-outline p-lg flex flex-col gap-lg overflow-y-auto" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="flex items-center justify-between border-b border-outline pb-md">
+          <h2 id="panel-title" data-i18n="addReminder" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Add reminder</h2>
+          <button type="button" id="close-panel-btn" aria-label="Close panel" class="w-11 h-11 inline-flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-secondary">
+            <i data-lucide="x" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <form id="reminder-form" class="flex flex-col gap-md flex-1">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface">Medicine name</span>
+            <input id="f-name" type="text" required placeholder="e.g. Paracetamol 500 mg" class="min-h-11 px-md rounded-lg border border-outline-strong font-body text-body-md">
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface">Dose (as written on the prescription)</span>
+            <input id="f-dose" type="text" required placeholder="e.g. 1 tablet after food" class="min-h-11 px-md rounded-lg border border-outline-strong font-body text-body-md">
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface">Time(s)</span>
+            <input id="f-times" type="text" required value="08:00, 20:00" placeholder="08:00, 20:00" class="min-h-11 px-md rounded-lg border border-outline-strong font-mono text-mono-md">
+          </label>
+
+          <fieldset class="flex flex-col gap-xs">
+            <legend class="font-label text-label-lg text-on-surface mb-xs">Days of the week</legend>
+            <div class="grid grid-cols-4 gap-xs">
+              <label class="min-h-11 px-sm rounded-lg border border-outline flex items-center gap-xs font-label text-label-md"><input type="checkbox" name="days" value="Mon" checked> Mon</label>
+              <label class="min-h-11 px-sm rounded-lg border border-outline flex items-center gap-xs font-label text-label-md"><input type="checkbox" name="days" value="Tue" checked> Tue</label>
+              <label class="min-h-11 px-sm rounded-lg border border-outline flex items-center gap-xs font-label text-label-md"><input type="checkbox" name="days" value="Wed" checked> Wed</label>
+              <label class="min-h-11 px-sm rounded-lg border border-outline flex items-center gap-xs font-label text-label-md"><input type="checkbox" name="days" value="Thu" checked> Thu</label>
+              <label class="min-h-11 px-sm rounded-lg border border-outline flex items-center gap-xs font-label text-label-md"><input type="checkbox" name="days" value="Fri" checked> Fri</label>
+              <label class="min-h-11 px-sm rounded-lg border border-outline flex items-center gap-xs font-label text-label-md"><input type="checkbox" name="days" value="Sat" checked> Sat</label>
+              <label class="min-h-11 px-sm rounded-lg border border-outline flex items-center gap-xs font-label text-label-md"><input type="checkbox" name="days" value="Sun" checked> Sun</label>
+            </div>
+          </fieldset>
+
+          <label class="min-h-11 flex items-center justify-between p-md rounded-lg border border-outline bg-surface-secondary">
+            <span class="font-label text-label-lg text-on-surface">Reminder sound</span>
+            <input id="f-sound" type="checkbox" checked class="w-5 h-5 rounded border-outline-strong text-primary">
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface">Optional note</span>
+            <textarea id="f-note" rows="2" placeholder="Ward B · Bed 04" class="p-md rounded-lg border border-outline-strong font-body text-body-md"></textarea>
+          </label>
+
+          <div class="mt-auto pt-md border-t border-outline flex items-center justify-end gap-sm">
+            <button type="button" id="cancel-panel-btn" class="min-h-11 px-lg rounded-lg border border-outline-strong bg-surface text-on-surface font-label text-label-lg">Cancel</button>
+            <button type="submit" class="min-h-11 px-lg rounded-lg bg-primary text-on-primary font-label text-label-lg">Save</button>
+          </div>
+        </form>
+      </aside>
+    </div>
+
+    <!-- Fixed Bottom Emergency Bar -->
+    <div role="alert" class="fixed bottom-0 inset-x-0 z-40 bg-surface border-t border-outline emergency-bar-edge">
+      <div class="max-w-[1200px] mx-auto px-lg py-md flex items-center gap-sm">
+        <i data-lucide="alert-circle" class="w-5 h-5 text-error shrink-0" stroke-width="1.5" aria-hidden="true"></i>
+        <span data-i18n="emergency" data-design-text-token="label-lg" class="font-label text-label-lg text-error">In an emergency, contact hospital staff immediately.</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let reminders = [
+      { id: 1, time: "08:00", medicine: "Metformin 500 mg", dose: "1 tablet after breakfast", days: "All days", status: "Overdue", overdue: true, givenBy: "" },
+      { id: 2, time: "13:00", medicine: "Amoxicillin 250 mg", dose: "1 capsule with water", days: "All days", status: "Scheduled", overdue: false, givenBy: "" },
+      { id: 3, time: "20:00", medicine: "Amlodipine 5 mg", dose: "1 tablet before sleep", days: "Mon, Wed, Fri", status: "Given 07:55 · Nurse Priya K.", overdue: false, givenBy: "Nurse Priya K." }
+    ];
+
+    function renderTable() {
+      const tbody = document.getElementById("med-tbody");
+      const tableWrap = document.getElementById("table-container");
+      const empty = document.getElementById("empty-state");
+      if (reminders.length === 0) {
+        tableWrap.classList.add("hidden");
+        empty.classList.remove("hidden");
+        empty.classList.add("flex");
+        return;
+      }
+      tableWrap.classList.remove("hidden");
+      empty.classList.add("hidden");
+      empty.classList.remove("flex");
+
+      tbody.innerHTML = "";
+      reminders.forEach(item => {
+        const tr = document.createElement("tr");
+        tr.className = item.overdue ? "overdue-row bg-surface" : "bg-surface";
+        tr.innerHTML = `
+          <td class="px-md py-md font-mono text-mono-md text-on-surface tabular-nums">${item.time}</td>
+          <td class="px-md py-md font-title text-title-md text-on-surface">${item.medicine}</td>
+          <td class="px-md py-md font-body text-body-md text-on-surface-variant">${item.dose}</td>
+          <td class="px-md py-md font-label text-label-md text-on-surface-variant">${item.days}</td>
+          <td class="px-md py-md font-label text-label-md ${item.overdue ? 'text-error' : 'text-on-surface-variant'}">${item.status}</td>
+          <td class="px-md py-md">
+            <div class="flex flex-wrap items-center gap-xs">
+              <button type="button" data-action="given" data-id="${item.id}" class="min-h-11 px-sm rounded-lg border border-outline-strong bg-surface text-on-surface hover:bg-surface-secondary font-label text-label-md whitespace-nowrap">Mark given</button>
+              <button type="button" data-action="edit" data-id="${item.id}" class="min-h-11 px-sm rounded-lg border border-outline bg-surface text-on-surface-variant hover:text-on-surface font-label text-label-md">Edit</button>
+              <button type="button" data-action="delete" data-id="${item.id}" class="min-h-11 px-sm rounded-lg border border-outline bg-surface text-error hover:bg-error-container font-label text-label-md">Delete</button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll("button[data-action]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.getAttribute("data-id"));
+          const action = btn.getAttribute("data-action");
+          if (action === "given") {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, "0");
+            const mm = String(now.getMinutes()).padStart(2, "0");
+            reminders = reminders.map(r => r.id === id ? { ...r, overdue: false, status: `Given ${hh}:${mm} · Nurse Priya K.` } : r);
+            renderTable();
+          } else if (action === "delete") {
+            reminders = reminders.filter(r => r.id !== id);
+            renderTable();
+          } else if (action === "edit") {
+            const found = reminders.find(r => r.id === id);
+            if (found) {
+              document.getElementById("f-name").value = found.medicine;
+              document.getElementById("f-dose").value = found.dose;
+              document.getElementById("f-times").value = found.time;
+              openPanel();
+            }
+          }
+        });
+      });
+    }
+
+    function openPanel() { document.getElementById("side-panel-backdrop").classList.remove("hidden"); }
+    function closePanel() { document.getElementById("side-panel-backdrop").classList.add("hidden"); }
+
+    document.getElementById("open-panel-btn").addEventListener("click", openPanel);
+    document.getElementById("close-panel-btn").addEventListener("click", closePanel);
+    document.getElementById("cancel-panel-btn").addEventListener("click", closePanel);
+
+    document.getElementById("reminder-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("f-name").value.trim();
+      const dose = document.getElementById("f-dose").value.trim();
+      const times = document.getElementById("f-times").value.trim();
+      const days = Array.from(document.querySelectorAll("input[name='days']:checked")).map(c => c.value);
+      const daysLabel = days.length === 7 ? "All days" : days.join(", ");
+      reminders.push({
+        id: Date.now(),
+        time: times.split(",")[0].trim() || "09:00",
+        medicine: name,
+        dose,
+        days: daysLabel,
+        status: "Scheduled",
+        overdue: false
+      });
+      closePanel();
+      renderTable();
+    });
+
+    document.getElementById("banner-dismiss").addEventListener("click", () => {
+      document.getElementById("due-banner").classList.add("hidden");
+    });
+    document.getElementById("banner-mark-given").addEventListener("click", () => {
+      reminders = reminders.map(r => r.id === 1 ? { ...r, overdue: false, status: "Given · Nurse Priya K." } : r);
+      document.getElementById("due-banner").classList.add("hidden");
+      renderTable();
+    });
+    document.getElementById("banner-snooze").addEventListener("click", () => {
+      const mins = document.getElementById("snooze-select").value;
+      reminders = reminders.map(r => r.id === 1 ? { ...r, overdue: false, status: `Snoozed ${mins} min` } : r);
+      document.getElementById("due-banner").classList.add("hidden");
+      renderTable();
+    });
+
+    document.getElementById("lang-select").addEventListener("change", (e) => {
+      document.documentElement.lang = e.target.value;
+      document.documentElement.dir = e.target.value === "ur" ? "rtl" : "ltr";
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+      renderTable();
+    });
+  </script>
+
+
+</body></html>

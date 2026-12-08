@@ -1,0 +1,267 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voice check — Hospital Easy Guide AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6FEB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDF0FF',
+        'on-primary-container': '#001944',
+        'secondary': '#6D5BD0',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F4EEFF',
+        'on-secondary-container': '#1A0063',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F1B2D',
+        'on-surface-variant': '#4A5568',
+        'surface-secondary': '#F7F8FA',
+        'on-surface-secondary': '#0F1B2D',
+        'outline': '#E3E7EE',
+        'outline-strong': '#CBD5E1',
+        'error': '#D92D20',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF3F2',
+        'on-error-container': '#912018',
+        'success': '#067647',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF3',
+        'on-success-container': '#054F31',
+        'warning': '#B54708',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFFAEB',
+        'on-warning-container': '#7A2E0E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Noto+Sans+Arabic:wght@400;500;600&amp;family=Noto+Sans+Bengali:wght@400;500;600&amp;family=Noto+Sans+Devanagari:wght@400;500;600&amp;family=Noto+Sans+Gujarati:wght@400;500;600&amp;family=Noto+Sans+Gurmukhi:wght@400;500;600&amp;family=Noto+Sans+Kannada:wght@400;500;600&amp;family=Noto+Sans+Malayalam:wght@400;500;600&amp;family=Noto+Sans+Tamil:wght@400;500;600&amp;family=Noto+Sans+Telugu:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { font-family: 'Inter', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans Malayalam', 'Noto Sans Kannada', 'Noto Sans Bengali', 'Noto Sans Gujarati', 'Noto Sans Gurmukhi', 'Noto Sans Arabic', sans-serif; }
+    .emergency-bar-edge { border-left: 4px solid #D92D20; }
+    [dir="rtl"] .emergency-bar-edge { border-left: 0; border-right: 4px solid #D92D20; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body">
+  <div class="min-h-[1024px] flex flex-col pb-20" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- App Shell Header -->
+    <header class="bg-surface border-b border-outline sticky top-0 z-30">
+      <div class="max-w-[1200px] mx-auto px-lg py-md flex flex-wrap items-center justify-between gap-md">
+        <div class="flex items-center gap-lg">
+          <a href="../guide/Guide.html" class="flex items-center gap-sm text-on-surface rounded-lg">
+            <span class="w-9 h-9 rounded-lg bg-primary-container text-primary flex items-center justify-center shrink-0">
+              <i data-lucide="hospital" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+            </span>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Hospital Easy Guide AI</span>
+          </a>
+
+          <nav aria-label="Primary" class="hidden md:flex items-center gap-xs">
+            <a href="../guide/Guide.html" class="min-h-11 px-md inline-flex items-center rounded-lg text-on-surface-variant hover:bg-surface-secondary hover:text-on-surface font-label text-label-lg">
+              <span data-design-text-token="label-lg">Guide</span>
+            </a>
+            <a href="../medicine-reminders/MedicineReminders.html" class="min-h-11 px-md inline-flex items-center rounded-lg text-on-surface-variant hover:bg-surface-secondary hover:text-on-surface font-label text-label-lg">
+              <span data-design-text-token="label-lg">Medicine times</span>
+            </a>
+            <a href="../bed-checks/BedChecks.html" class="min-h-11 px-md inline-flex items-center rounded-lg text-on-surface-variant hover:bg-surface-secondary hover:text-on-surface font-label text-label-lg">
+              <span data-design-text-token="label-lg">Bed checks</span>
+            </a>
+            <a href="../voice-check/VoiceCheck.html" aria-current="page" class="min-h-11 px-md inline-flex items-center rounded-lg bg-primary-container text-on-primary-container font-label text-label-lg">
+              <span data-design-text-token="label-lg">Voice check</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-sm">
+          <label for="lang-select" class="sr-only">Language</label>
+          <select id="lang-select" aria-label="Language" class="min-h-11 px-md py-sm rounded-lg bg-surface border border-outline-strong text-on-surface font-label text-label-md">
+            <option value="en">English</option>
+            <option value="ta">தமிழ்</option>
+            <option value="hi">हिन्दी</option>
+            <option value="te">తెలుగు</option>
+            <option value="ml">മലയാളം</option>
+            <option value="kn">ಕನ್ನಡ</option>
+            <option value="bn">বাংলা</option>
+            <option value="mr">मराठी</option>
+            <option value="gu">ગુજરાતી</option>
+            <option value="pa">ਪੰਜਾਬੀ</option>
+            <option value="ur">اردو</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-lg py-xl flex flex-col gap-lg">
+      <div class="flex flex-wrap items-center justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Voice check</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Play each phrase after pronunciation rules are applied, then mark it as correct or flag it for correction.</p>
+        </div>
+
+        <div class="flex items-center gap-xs" role="group" aria-label="Speech rate">
+          <button type="button" id="vc-normal" class="min-h-11 px-md rounded-lg border border-primary bg-surface text-primary font-label text-label-md">Normal</button>
+          <button type="button" id="vc-slow" class="min-h-11 px-md rounded-lg border border-outline bg-surface text-on-surface-variant font-label text-label-md">Slow</button>
+        </div>
+      </div>
+
+      <div id="vc-fallback" role="alert" class="hidden items-center gap-sm p-md rounded-lg bg-surface-secondary border border-outline text-on-surface-variant">
+        <i data-lucide="info" class="w-5 h-5 text-primary shrink-0" stroke-width="1.5" aria-hidden="true"></i>
+        <span data-design-text-token="body-md" class="font-body text-body-md">Voice is not available for this language on this device. The text is shown below.</span>
+      </div>
+
+      <!-- Pronunciation & Phrase Verification Table -->
+      <div class="w-full overflow-x-auto border border-outline rounded-lg bg-surface">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-surface-secondary border-b border-outline">
+            <tr>
+              <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Source phrase</th>
+              <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Spoken output (expanded)</th>
+              <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Status</th>
+              <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="vc-tbody" class="divide-y divide-outline"></tbody>
+        </table>
+      </div>
+
+      <!-- Safety Footer Note -->
+      <footer class="pt-lg border-t border-outline">
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          Reminders are not medical advice. Follow the prescription label. In an emergency, contact staff immediately.
+        </p>
+      </footer>
+    </main>
+
+    <!-- Fixed Bottom Emergency Bar -->
+    <div role="alert" class="fixed bottom-0 inset-x-0 z-40 bg-surface border-t border-outline emergency-bar-edge">
+      <div class="max-w-[1200px] mx-auto px-lg py-md flex items-center gap-sm">
+        <i data-lucide="alert-circle" class="w-5 h-5 text-error shrink-0" stroke-width="1.5" aria-hidden="true"></i>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-error">In an emergency, contact hospital staff immediately.</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PHRASES = [
+      { id: 1, raw: "Scan Centre · Room 11", spoken: "Please go to the Second Floor, Room eleven.", status: "Verified" },
+      { id: 2, raw: "OPD · Dr. Meera · 500 mg", spoken: "O P D, Doctor Meera, five hundred milligram.", status: "Pending" },
+      { id: 3, raw: "Registration · Room 01", spoken: "Please go to the Ground Floor, Room one.", status: "Verified" },
+      { id: 4, raw: "X-ray & ECG · Room 10", spoken: "X ray and E C G, Room ten.", status: "Flagged" }
+    ];
+
+    function renderVC() {
+      const tbody = document.getElementById("vc-tbody");
+      tbody.innerHTML = "";
+      PHRASES.forEach(p => {
+        const tr = document.createElement("tr");
+        const statusColor = p.status === "Verified" ? "text-success" : p.status === "Flagged" ? "text-error" : "text-on-surface-variant";
+        tr.innerHTML = `
+          <td class="px-md py-md font-mono text-mono-sm text-on-surface">${p.raw}</td>
+          <td class="px-md py-md font-body text-body-md text-on-surface">${p.spoken}</td>
+          <td class="px-md py-md font-label text-label-md ${statusColor}">${p.status}</td>
+          <td class="px-md py-md">
+            <div class="flex flex-wrap items-center gap-xs">
+              <button type="button" data-act="play" data-id="${p.id}" class="min-h-11 px-md rounded-lg bg-primary text-on-primary font-label text-label-md inline-flex items-center gap-xs">Play</button>
+              <button type="button" data-act="ok" data-id="${p.id}" class="min-h-11 px-sm rounded-lg border border-outline-strong bg-surface text-on-surface font-label text-label-md">Correct</button>
+              <button type="button" data-act="flag" data-id="${p.id}" class="min-h-11 px-sm rounded-lg border border-outline bg-surface text-error font-label text-label-md">Flag</button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll("button[data-act]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.getAttribute("data-id"));
+          const act = btn.getAttribute("data-act");
+          const item = PHRASES.find(x => x.id === id);
+          if (!item) return;
+          if (act === "play") {
+            if ("speechSynthesis" in window) {
+              window.speechSynthesis.cancel();
+              const u = new SpeechSynthesisUtterance(item.spoken);
+              window.speechSynthesis.speak(u);
+            } else {
+              document.getElementById("vc-fallback").classList.remove("hidden");
+              document.getElementById("vc-fallback").classList.add("flex");
+            }
+          } else if (act === "ok") {
+            item.status = "Verified";
+            renderVC();
+          } else if (act === "flag") {
+            item.status = "Flagged";
+            renderVC();
+          }
+        });
+      });
+    }
+
+    document.getElementById("lang-select").addEventListener("change", (e) => {
+      document.documentElement.lang = e.target.value;
+      document.documentElement.dir = e.target.value === "ur" ? "rtl" : "ltr";
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+      renderVC();
+    });
+  </script>
+
+
+</body></html>

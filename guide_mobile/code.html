@@ -1,0 +1,323 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guide (Mobile) — Hospital Easy Guide AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6FEB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDF0FF',
+        'on-primary-container': '#001944',
+        'secondary': '#6D5BD0',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F4EEFF',
+        'on-secondary-container': '#1A0063',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F1B2D',
+        'on-surface-variant': '#4A5568',
+        'surface-secondary': '#F7F8FA',
+        'on-surface-secondary': '#0F1B2D',
+        'outline': '#E3E7EE',
+        'outline-strong': '#CBD5E1',
+        'error': '#D92D20',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF3F2',
+        'on-error-container': '#912018',
+        'success': '#067647',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF3',
+        'on-success-container': '#054F31',
+        'warning': '#B54708',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFFAEB',
+        'on-warning-container': '#7A2E0E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Noto+Sans+Arabic:wght@400;500;600&amp;family=Noto+Sans+Bengali:wght@400;500;600&amp;family=Noto+Sans+Devanagari:wght@400;500;600&amp;family=Noto+Sans+Gujarati:wght@400;500;600&amp;family=Noto+Sans+Gurmukhi:wght@400;500;600&amp;family=Noto+Sans+Kannada:wght@400;500;600&amp;family=Noto+Sans+Malayalam:wght@400;500;600&amp;family=Noto+Sans+Tamil:wght@400;500;600&amp;family=Noto+Sans+Telugu:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { font-family: 'Inter', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans Malayalam', 'Noto Sans Kannada', 'Noto Sans Bengali', 'Noto Sans Gujarati', 'Noto Sans Gurmukhi', 'Noto Sans Arabic', sans-serif; }
+    .active-floor-band { border-left: 2px solid #1F6FEB; }
+    [dir="rtl"] .active-floor-band { border-left: 0; border-right: 2px solid #1F6FEB; }
+    .emergency-bar-edge { border-left: 4px solid #D92D20; }
+    [dir="rtl"] .emergency-bar-edge { border-left: 0; border-right: 4px solid #D92D20; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body">
+  <div class="min-h-[884px] flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile Header -->
+    <header class="bg-surface border-b border-outline sticky top-0 z-30">
+      <div class="px-md py-sm flex items-center justify-between gap-sm">
+        <a href="../guide-mobile/GuideMobile.html" class="flex items-center gap-sm text-on-surface min-h-11">
+          <span class="w-9 h-9 rounded-lg bg-primary-container text-primary flex items-center justify-center shrink-0">
+            <i data-lucide="hospital" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+          </span>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Easy Guide AI</span>
+        </a>
+
+        <div class="flex items-center gap-xs">
+          <label for="lang-select-mobile" class="sr-only">Language</label>
+          <select id="lang-select-mobile" aria-label="Language" class="min-h-11 px-sm py-xs rounded-lg bg-surface border border-outline-strong text-on-surface font-label text-label-md focus:outline-none focus:ring-2 focus:ring-primary">
+            <option value="en">English</option>
+            <option value="ta">தமிழ்</option>
+            <option value="hi">हिन्दी</option>
+            <option value="te">తెలుగు</option>
+            <option value="ml">മലയാളം</option>
+            <option value="kn">ಕನ್ನಡ</option>
+            <option value="bn">বাংলা</option>
+            <option value="mr">मराठी</option>
+            <option value="gu">ગુજરાતી</option>
+            <option value="pa">ਪੰਜਾਬੀ</option>
+            <option value="ur">اردو</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Mobile Content -->
+    <main class="flex-1 px-md py-lg flex flex-col gap-lg">
+      <div class="flex flex-col gap-xs">
+        <div class="flex items-center justify-between gap-sm">
+          <h1 data-i18n="ask" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">Find a department</h1>
+          <span data-i18n="sample" data-design-text-token="label-md" class="px-sm py-xs rounded-sm bg-surface-secondary border border-outline font-label text-label-md text-on-surface-variant shrink-0">Sample data</span>
+        </div>
+        <p data-i18n="hint" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Speak or type your question, or choose a department.</p>
+      </div>
+
+      <!-- Mobile Search & Speak -->
+      <form id="search-form-mobile" class="flex flex-col gap-sm">
+        <div class="relative flex items-center">
+          <i data-lucide="search" class="w-5 h-5 text-on-surface-variant absolute left-md pointer-events-none" stroke-width="1.5" aria-hidden="true"></i>
+          <input id="search-input-mobile" type="search" value="Where is the pharmacy?" placeholder="Where is the pharmacy?" aria-label="Find a department" class="w-full min-h-11 pl-2xl pr-12 py-sm rounded-lg bg-surface border border-outline-strong font-body text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary">
+          <button type="button" aria-label="Voice microphone" class="absolute right-1 w-11 h-11 inline-flex items-center justify-center rounded-lg text-on-surface-variant hover:text-primary">
+            <i data-lucide="mic" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+          </button>
+        </div>
+        <button type="submit" class="w-full min-h-11 px-lg py-sm rounded-lg bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-sm">
+          <i data-lucide="volume-2" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+          <span data-i18n="speak" data-design-text-token="label-lg">Speak</span>
+        </button>
+      </form>
+
+      <!-- Spoken Reply Card -->
+      <section class="p-md rounded-lg bg-surface-secondary border border-outline flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-sm">
+          <span class="font-title text-title-md text-on-surface" id="mobile-dept-name">Pharmacy</span>
+          <span class="px-sm py-xs rounded-sm bg-secondary-container text-secondary font-mono text-mono-sm tabular-nums" id="mobile-room-badge">Room 06</span>
+        </div>
+        <p id="mobile-reply-text" data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Please go to the First Floor, Room six.</p>
+        <div class="flex flex-wrap items-center gap-sm">
+          <button type="button" id="mobile-hear-btn" class="flex-1 min-h-11 px-md rounded-lg bg-surface border border-outline-strong text-on-surface font-label text-label-md inline-flex items-center justify-center gap-xs">
+            <i data-lucide="rotate-ccw" class="w-4 h-4" stroke-width="1.5" aria-hidden="true"></i>
+            <span data-i18n="hear" data-design-text-token="label-md">Hear again</span>
+          </button>
+          <button type="button" id="mobile-rate-btn" class="min-h-11 px-md rounded-lg bg-surface border border-outline text-on-surface font-label text-label-md">
+            <span data-design-text-token="label-md">Normal</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Department Directory -->
+      <section class="border border-outline rounded-lg bg-surface overflow-hidden">
+        <ul id="mobile-dept-list" class="divide-y divide-outline"></ul>
+      </section>
+
+      <!-- Hospital Floors -->
+      <section class="border border-outline rounded-lg bg-surface p-md flex flex-col gap-sm">
+        <h2 data-i18n="floorTitle" data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Hospital floors</h2>
+        <div id="mobile-floor-bands" class="flex flex-col gap-sm"></div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="pt-md border-t border-outline">
+        <p data-i18n="footer" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          Reminders are not medical advice. Follow the prescription label. In an emergency, contact staff immediately.
+        </p>
+      </footer>
+    </main>
+
+    <!-- Fixed Bottom Emergency Bar -->
+    <div role="alert" class="fixed bottom-0 inset-x-0 z-40 bg-surface border-t border-outline emergency-bar-edge">
+      <div class="px-md py-sm flex items-center gap-sm min-h-11">
+        <i data-lucide="alert-circle" class="w-5 h-5 text-error shrink-0" stroke-width="1.5" aria-hidden="true"></i>
+        <span data-i18n="emergency" data-design-text-token="label-md" class="font-label text-label-md text-error">In an emergency, contact hospital staff immediately.</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MOBILE_DATA = {
+      en: {
+        dir: "ltr",
+        ui: { ask: "Find a department", hint: "Speak or type your question, or choose a department.", speak: "Speak", hear: "Hear again", floorTitle: "Hospital floors", emergency: "In an emergency, contact hospital staff immediately.", footer: "Reminders are not medical advice. Follow the prescription label. In an emergency, contact staff immediately.", sample: "Sample data" },
+        departments: { registration: "Registration", emergency: "Emergency", doctor: "Doctor", pharmacy: "Pharmacy", laboratory: "Laboratory", scan: "Scan Centre" },
+        floors: { ground: "Ground Floor", first: "First Floor", second: "Second Floor" },
+        room: "Room",
+        replies: {
+          registration: "Please go to the Ground Floor, Room one.",
+          emergency: "Please contact hospital staff immediately. Emergency is on the Ground Floor, Room two.",
+          doctor: "Please go to the First Floor, Room five.",
+          pharmacy: "Please go to the First Floor, Room six.",
+          laboratory: "Please go to the Second Floor, Room ten.",
+          scan: "Please go to the Second Floor, Room eleven."
+        }
+      },
+      ta: {
+        dir: "ltr",
+        ui: { ask: "பிரிவைக் கண்டறியுங்கள்", hint: "கேள்வியைப் பேசுங்கள் அல்லது தட்டச்சு செய்யுங்கள்.", speak: "பேசுங்கள்", hear: "மீண்டும் கேட்க", floorTitle: "மருத்துவமனை தளங்கள்", emergency: "அவசரநிலை என்றால் உடனடியாக மருத்துவமனை ஊழியர்களை அணுகவும்.", footer: "நினைவூட்டல்கள் மருத்துவ ஆலோசனை அல்ல. மருந்துச் சீட்டைப் பின்பற்றுங்கள்.", sample: "மாதிரித் தகவல்" },
+        departments: { registration: "பதிவு", emergency: "அவசர சிகிச்சை", doctor: "மருத்துவர்", pharmacy: "மருந்தகம்", laboratory: "ஆய்வகம்", scan: "ஸ்கேன் மையம்" },
+        floors: { ground: "தரைத் தளம்", first: "முதல் தளம்", second: "இரண்டாம் தளம்" },
+        room: "அறை",
+        replies: {
+          registration: "தரைத் தளத்தில், அறை ஒன்றுக்குச் செல்லுங்கள்.",
+          emergency: "உடனடியாக ஊழியரை அணுகவும். தரைத் தளம், அறை இரண்டு.",
+          doctor: "முதல் தளத்தில், அறை ஐந்துக்குச் செல்லுங்கள்.",
+          pharmacy: "முதல் தளத்தில், அறை ஆறுக்குச் செல்லுங்கள்.",
+          laboratory: "இரண்டாம் தளத்தில், அறை பத்துக்குச் செல்லுங்கள்.",
+          scan: "இரண்டாம் தளத்தில், அறை பதினொன்றுக்குச் செல்லுங்கள்."
+        }
+      },
+      ur: {
+        dir: "rtl",
+        ui: { ask: "شعبہ تلاش کریں", hint: "اپنا سوال بولیں یا لکھیں، یا کوئی شعبہ منتخب کریں۔", speak: "بولیں", hear: "دوبارہ سنیں", floorTitle: "ہسپتال کی منزلیں", emergency: "ہنگامی صورتحال میں فوری طور پر ہسپتال کے عملے سے رابطہ کریں۔", footer: "یاد دہانیاں طبی مشورہ نہیں ہیں۔ نسخے کی ہدایات پر عمل کریں۔", sample: "نمونہ ڈیٹا" },
+        departments: { registration: "رجسٹریشن", emergency: "ایمرجنسی", doctor: "ڈاکٹر", pharmacy: "فارمیسی", laboratory: "لیبارٹری", scan: "اسکین سینٹر" },
+        floors: { ground: "گراؤنڈ فلور", first: "پہلی منزل", second: "دوسری منزل" },
+        room: "کمرہ",
+        replies: {
+          registration: "براہ کرم گراؤنڈ فلور، کمرہ نمبر ایک میں جائیں۔",
+          emergency: "فوری طور پر عملے سے رابطہ کریں۔ گراؤنڈ فلور، کمرہ نمبر دو۔",
+          doctor: "براہ کرم پہلی منزل، کمرہ نمبر پانچ میں جائیں۔",
+          pharmacy: "براہ کرم پہلی منزل، کمرہ نمبر چھ میں جائیں۔",
+          laboratory: "براہ کرم دوسری منزل، کمرہ نمبر دس میں جائیں۔",
+          scan: "براہ کرم دوسری منزل، کمرہ نمبر گیارہ میں جائیں۔"
+        }
+      }
+    };
+
+    const DEPTS = [
+      { id: "registration", code: "01", floor: "ground", room: "01" },
+      { id: "emergency", code: "02", floor: "ground", room: "02" },
+      { id: "doctor", code: "03", floor: "first", room: "05" },
+      { id: "pharmacy", code: "04", floor: "first", room: "06" },
+      { id: "laboratory", code: "05", floor: "second", room: "10" },
+      { id: "scan", code: "06", floor: "second", room: "11" }
+    ];
+
+    let mLang = "en";
+    let mActive = "pharmacy";
+
+    function renderMobile() {
+      const t = MOBILE_DATA[mLang] || MOBILE_DATA.en;
+      document.documentElement.lang = mLang;
+      document.documentElement.dir = t.dir;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (t.ui[k]) el.textContent = t.ui[k];
+      });
+      const dept = DEPTS.find(d => d.id === mActive) || DEPTS[3];
+      document.getElementById("mobile-dept-name").textContent = t.departments[dept.id];
+      document.getElementById("mobile-room-badge").textContent = `${t.room} ${dept.room}`;
+      document.getElementById("mobile-reply-text").textContent = t.replies[dept.id];
+
+      const ul = document.getElementById("mobile-dept-list");
+      ul.innerHTML = "";
+      DEPTS.forEach(d => {
+        const active = d.id === mActive;
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <button type="button" class="w-full min-h-11 px-md py-md flex items-center justify-between gap-sm text-left ${active ? 'bg-primary-container' : 'bg-surface'}">
+            <div class="flex items-center gap-sm">
+              <span class="font-mono text-mono-md tabular-nums ${active ? 'text-on-primary-container' : 'text-on-surface-variant'}">${d.code}</span>
+              <span class="font-title text-title-md text-on-surface">${t.departments[d.id]}</span>
+            </div>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">${t.room} ${d.room}</span>
+          </button>
+        `;
+        li.querySelector("button").addEventListener("click", () => {
+          mActive = d.id;
+          renderMobile();
+        });
+        ul.appendChild(li);
+      });
+
+      const fb = document.getElementById("mobile-floor-bands");
+      fb.innerHTML = "";
+      ["second", "first", "ground"].forEach(fk => {
+        const active = dept.floor === fk;
+        const div = document.createElement("div");
+        div.className = `p-sm rounded-lg border border-outline ${active ? 'bg-surface active-floor-band' : 'bg-surface-secondary'}`;
+        div.innerHTML = `<span class="font-label text-label-md ${active ? 'text-primary' : 'text-on-surface'}">${t.floors[fk]}</span>`;
+        fb.appendChild(div);
+      });
+    }
+
+    document.getElementById("lang-select-mobile").addEventListener("change", (e) => {
+      mLang = e.target.value;
+      renderMobile();
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+      renderMobile();
+    });
+  </script>
+
+
+</body></html>
